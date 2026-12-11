@@ -1,0 +1,105 @@
+h2 {
+  font-size: 42px;
+  text-align: center;
+  padding: 30px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+h3 {
+  font-size: var(--font-XL);
+}
+
+h4 {
+  font-size: var(--font-M);
+  font-style: italic;
+  font-weight: 500;
+}
+
+h5 {
+  font-size: var(--font-S);
+  font-weight: 500;
+}
+
+.planner {
+  background-color: var(--color-bg);
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.gardens-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+
+  width: 100%;
+  max-width: 1000px;
+  justify-items: center;
+}
+
+.garden-section {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.garden-grid {
+  display: grid;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  gap: 4px;
+}
+
+.garden-tile {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-main-dark);
+  border-radius: 6px;
+  background: var(--color-bg-light);
+}
+
+.empty-tile {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 24px;
+  color: var(--color-main-dark);
+}
+
+.empty-tile:hover {
+  background: var(--color-bg);
+}
+
+.plant {
+  width: 100%;
+  height: 100%;
+}
+
+.plant img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.createNewGarden {
+  background-color: var(--color-main);
+  color: #000000;
+  padding: 15px 30px;
+  font-size: var(--font-L);
+  border-radius: 12px;
+}

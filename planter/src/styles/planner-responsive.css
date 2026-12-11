@@ -1,0 +1,23 @@
+@media (max-width: 1400px) {
+  .gardens-container {
+    grid-template-columns: repeat(3, 318px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .gardens-container {
+    grid-template-columns: repeat(2, 318px);
+  }
+}
+
+@media (max-width: 710px) {
+  .gardens-container {
+    grid-template-columns: 318px;
+  }
+}
+
+@media (max-width: 370px) {
+  .planner{
+    width: 100%;
+  }
+}
