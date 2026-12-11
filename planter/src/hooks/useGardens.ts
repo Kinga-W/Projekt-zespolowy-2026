@@ -1,11 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
+import type { Plant } from '@/hooks/usePlantWindowData';
 import { StorageUtility, StorageKeys } from '@/utils/storage_utility';
 
 export type Garden = {
   id: number;
+  name: string;
   height: number;
   width: number;
-  data: string[];
+  data: (Plant | null)[][];
 };
 
 export default function useGardens() {
@@ -39,6 +41,7 @@ export default function useGardens() {
   }, []);
 
   // dodawanie ogródka
+  
   const addGarden = useCallback((garden: Garden) => {
     setGardens((prevGardens) => {
       const updatedGardens = [...prevGardens, garden];
@@ -51,6 +54,7 @@ export default function useGardens() {
       return updatedGardens;
     });
   }, []);
+
 
   // usuwanie ogródka
   const removeGarden = useCallback((id: number) => {
