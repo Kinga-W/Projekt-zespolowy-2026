@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useSearchParams, useNavigate } from "react-router-dom";
 import {supabase} from '@/utils/supabase';
 import { useProfile } from '@/hooks/useProfile';
-import usePlants from '@/hooks/useFavPlantsByUser';
+import usePlants from '@/hooks/useFavPlantsOnly';
 import PlantWindow from "../catalog/PlantWindow";
 import PlantPopup from "../catalog/PlantPopup";
 

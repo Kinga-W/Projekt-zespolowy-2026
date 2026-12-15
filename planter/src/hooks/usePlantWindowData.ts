@@ -1,40 +1,20 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
+import { Plant } from './types'
 
-export type Plant = {
-    id: number
-    name: string
-    name_lac: string
-    type: string
-    light: number
-    light_alt: string
-    water: number
-    water_alt: string
-    soil: {
-        id: number
-        name: string
-    }
-    url: string
-    water_freq: number
-    drainage: number
-    temp_min: number
-    temp_max: number
-    ph_min: number
-    ph_max: number
-    desc: string
-    fert: string
-    care_desc: string
-    care_diff: number
-    planting_time: string
-    growing_time: string    
-}
+import { useFavPlantsIDs } from './useFavPlantsIDs'
 
-export default function usePlants() {
+export default function usePlants(userId?: number) {
     const [plants, setPlants] = useState<Plant[]>([])
     const [error, setError] = useState<string | null>(null)
     const [loading, setLoading] = useState(true)
 
+    const { favIds, loading: idsLoading } = useFavPlantsIDs(userId)
+
     useEffect(() => {
+        // Czekamy, aż załadują się ulubione ID (jeśli userId istnieje)
+        if (userId && idsLoading) return;
+
         async function getPlants() {
             const { data, error } = await supabase
                 .from('plant')
@@ -71,14 +51,15 @@ export default function usePlants() {
                         care_desc: plant.care_description,
                         care_diff: plant.care_difficulty,
                         planting_time: plant.planting_time,
-                        growing_time: plant.growing_time
+                        growing_time: plant.growing_time,
+                        faved: favIds.includes(plant.id)
                     }))
                 )
             }
             setLoading(false)
         }
         getPlants()
-    }, [])
+    }, [userId, favIds, idsLoading])
 
     return { plants, error, loading }
 }

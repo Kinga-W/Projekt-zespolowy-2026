@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import type { Plant } from '@/hooks/usePlantWindowData';
+import type { Plant } from '@/hooks/types';
 import PlantIcons from './PlantIcons';
 import PlantFavButton from './PlantFavButton';
 
@@ -10,7 +10,7 @@ export default function PlantWindow({ plant, onExpand}) {
     <div className="plant-window">
       <div className="plant-photo">
         <img src={path + plant.url}></img>
-        <PlantFavButton/>
+        <PlantFavButton id={plant.id} faved={plant.faved}/>
       </div>
       <div className="title">
         <h3>{plant.name}</h3>

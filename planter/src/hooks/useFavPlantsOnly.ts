@@ -1,77 +1,45 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
-
-export type Plant = {
-    id: number
-    name: string
-    name_lac: string
-    type: string
-    light: number
-    light_alt: string
-    water: number
-    water_alt: string
-    soil: {
-        id: number
-        name: string
-    }
-    url: string
-    water_freq: number
-    drainage: number
-    temp_min: number
-    temp_max: number
-    ph_min: number
-    ph_max: number
-    desc: string
-    fert: string
-    care_desc: string
-    care_diff: number
-    planting_time: string
-    growing_time: string    
-}
+import { Plant } from './types'
+import { useFavPlantsIDs } from './useFavPlantsIDs';
 
 export default function usePlants(id?: number) {
-    const [favPlants, setFavPlants] = useState<Plant[]>([])
-    const [error, setError] = useState<string | null>(null)
-    const [loading, setLoading] = useState(true)
+    const [favPlants, setFavPlants] = useState<Plant[]>([]);
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    // Pobieramy listę ID z wydzielonego hooka
+    const { favIds, loading: idsLoading, error: idsError } = useFavPlantsIDs(id);
 
     useEffect(() => {
-        //użytkownik się jeszcze nie wczytał
-        if (id === undefined) {
+        if (idsLoading) {
             return;
         }
 
-        if (!id) {
+        if (idsError) {
+            setError(idsError);
+            setLoading(false);
+            return;
+        }
+
+        if (favIds.length === 0) {
             setFavPlants([]);
             setLoading(false);
             return;
         }
+
         async function getPlants() {
-            const {data: idData, error: idError} = await supabase
-                .from('fav_plant')
-                .select('plant_id')
-                .eq('user_id', id)
-
-            if (idError) {
-                setError(idError.message)
-            }
-
-            const plantId = (idData ?? []).map(item => item.plant_id);
-
-            if (plantId.length === 0) {
-                setFavPlants([]);
-                setLoading(false);
-                return;
-            }
-
-            const { data, error } = await supabase
+            setLoading(true);
+            const { data, error: plantsError } = await supabase
                 .from('plant')
                 .select(`id,name,name_lac,plant_type:type(name),photo_url,
                     light,light_type:light(name),watering_requirement,low_high:watering_requirement(name),plant_soil(soil_id,soil(id,name)),
                     watering_frequency,soil_drainage, temp_min, temp_max, ph_min, ph_max, description, fertilization, care_description, care_difficulty, planting_time, growing_time`)
-                .in('id', plantId)
-            if (error) {
-                setError(error.message)
-            } else if (data) {
+                .in('id', favIds);
+
+            if (plantsError) {
+                setError(plantsError.message);
+            } else {
                 setFavPlants(
                     data.map((plant: any) => ({
                         id: plant.id,
@@ -98,14 +66,16 @@ export default function usePlants(id?: number) {
                         care_desc: plant.care_description,
                         care_diff: plant.care_difficulty,
                         planting_time: plant.planting_time,
-                        growing_time: plant.growing_time
+                        growing_time: plant.growing_time,
+                        faved: true
                     }))
                 )
             }
-            setLoading(false)
+            setLoading(false);
         }
-        getPlants()
-    }, [id])
 
-    return { favPlants, error, loading }
+        getPlants();
+    }, [favIds, idsLoading, idsError]);
+
+    return { favPlants, loading, error };
 }

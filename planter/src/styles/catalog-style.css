@@ -106,7 +106,7 @@ h5 {
   stroke-linejoin: round;
 }
 
-.btn-fav-clicked {
+.btn-fav.faved {
   fill: var(--color-red);
   stroke: var(--color-bg-light);
   stroke-width: 1px;

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import type { Plant } from '@/hooks/usePlantWindowData';
+import type { Plant } from '@/hooks/types';
 import PlantIcons from './PlantIcons';
 
 export default function PlantPopup({ plant, onClose }) {

@@ -4,16 +4,20 @@ import "@/styles/catalog-style.css";
 import "@/styles/catalog-popup-style.css";
 import "@/styles/catalog-responsive.css";
 import "@/styles/catalog-search.css";
-import usePlantSimple from '@/hooks/usePlantWindowData';
+import usePlants from '@/hooks/usePlantWindowData';
 import { useState } from 'react';
 import PlantSearch from "./catalog/PlantSearch";
+import { useProfile } from '@/hooks/useProfile';
 
 export default function Catalog() {
   const [selectedPlant, setSelectedPlant] = useState(null);
-  const { plants, error, loading } = usePlantSimple()
+  const { profile, loadingProfile } = useProfile();
+  const { plants, error, loading } = usePlants(profile?.id);
   const [keyword, setKeyword] = useState("");
 
-  if (loading) console.log('Ładowanie roślin...');
+  if (loading || loadingProfile) {
+    return <p>Ładowanie...</p>
+  }
   if (error) console.error(error);
   
 
