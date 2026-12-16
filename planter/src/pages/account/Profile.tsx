@@ -53,7 +53,7 @@ export default function Profile() {
               {favPlants.length > 0 ? (
                 <div className="fav-plant-container">
                   {favPlants.map((plant) => (
-                    <PlantWindow key={plant.id} plant={plant} onExpand={() => setSelectedPlant(plant)}/>
+                    <PlantWindow key={plant.id} id={profile.id} plant={plant} onExpand={() => setSelectedPlant(plant)}/>
                   ))}
                 </div>
               ):(

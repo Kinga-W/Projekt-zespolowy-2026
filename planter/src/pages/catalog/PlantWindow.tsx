@@ -3,14 +3,14 @@ import type { Plant } from '@/hooks/types';
 import PlantIcons from './PlantIcons';
 import PlantFavButton from './PlantFavButton';
 
-export default function PlantWindow({ plant, onExpand}) {
+export default function PlantWindow({id, plant, onExpand}) {
   const path = "/catalog-photos/";
 
   return (
     <div className="plant-window">
       <div className="plant-photo">
         <img src={path + plant.url}></img>
-        <PlantFavButton id={plant.id} faved={plant.faved}/>
+        <PlantFavButton userid={id} plantid={plant.id} faved={plant.faved} />
       </div>
       <div className="title">
         <h3>{plant.name}</h3>

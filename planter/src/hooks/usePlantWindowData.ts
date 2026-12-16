@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
 import { Plant } from './types'
-
 import { useFavPlantsIDs } from './useFavPlantsIDs'
 
 export default function usePlants(userId?: number) {
