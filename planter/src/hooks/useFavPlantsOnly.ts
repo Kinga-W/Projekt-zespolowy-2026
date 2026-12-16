@@ -9,7 +9,7 @@ export default function usePlants(id?: number) {
     const [loading, setLoading] = useState(true);
 
     // Pobieramy listę ID z wydzielonego hooka
-    const { favIds, loading: idsLoading, error: idsError } = useFavPlantsIDs(id);
+    const { favIds, loading: idsLoading, error: idsError, toggleFav } = useFavPlantsIDs(id);
 
     useEffect(() => {
         if (idsLoading) {
@@ -73,9 +73,7 @@ export default function usePlants(id?: number) {
             }
             setLoading(false);
         }
-
         getPlants();
     }, [favIds, idsLoading, idsError]);
-
-    return { favPlants, loading, error };
+    return { favPlants, loading, error, toggleFav };
 }

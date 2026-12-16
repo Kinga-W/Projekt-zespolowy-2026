@@ -7,9 +7,7 @@ export function useFavPlantsIDs(userId?: number) {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        if (userId === undefined) {
-            return;
-        }
+        if (userId === undefined) return;
 
         if (!userId) {
             setFavIds([]);
@@ -35,5 +33,40 @@ export function useFavPlantsIDs(userId?: number) {
         getFavIds();
     }, [userId]);
 
-    return { favIds, loading, error };
+    // Funkcja do przełączania ulubionych
+    const toggleFav = async (plantId: number) => {
+        if (!userId) return;
+
+        const isCurrentlyFaved = favIds.includes(plantId);
+
+        setFavIds(prev =>
+            isCurrentlyFaved
+                ? prev.filter(id => id !== plantId)
+                : [...prev, plantId]
+        );
+
+        if (isCurrentlyFaved) {
+            const { error: delError } = await supabase
+                .from('fav_plant')
+                .delete()
+                .eq('plant_id', plantId)
+                .eq('user_id', userId);
+
+            if (delError) {
+                setError(delError.message);
+                setFavIds(prev => [...prev, plantId]);
+            }
+        } else {
+            const { error: insError } = await supabase
+                .from('fav_plant')
+                .insert({ plant_id: plantId, user_id: userId });
+
+            if (insError) {
+                setError(insError.message);
+                setFavIds(prev => prev.filter(id => id !== plantId));
+            }
+        }
+    };
+    
+    return { favIds, loading, error, toggleFav };
 }

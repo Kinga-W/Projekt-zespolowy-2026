@@ -4,16 +4,13 @@ import { Plant } from './types'
 import { useFavPlantsIDs } from './useFavPlantsIDs'
 
 export default function usePlants(userId?: number) {
-    const [plants, setPlants] = useState<Plant[]>([])
+    const [rawPlants, setRawPlants] = useState<Omit<Plant, 'faved'>[]>([])
     const [error, setError] = useState<string | null>(null)
     const [loading, setLoading] = useState(true)
 
-    const { favIds, loading: idsLoading } = useFavPlantsIDs(userId)
+    const { favIds, toggleFav } = useFavPlantsIDs(userId)
 
     useEffect(() => {
-        // Czekamy, aż załadują się ulubione ID (jeśli userId istnieje)
-        if (userId && idsLoading) return;
-
         async function getPlants() {
             const { data, error } = await supabase
                 .from('plant')
@@ -24,7 +21,7 @@ export default function usePlants(userId?: number) {
             if (error) {
                 setError(error.message)
             } else if (data) {
-                setPlants(
+                setRawPlants(
                     data.map((plant: any) => ({
                         id: plant.id,
                         name: plant.name,
@@ -51,14 +48,18 @@ export default function usePlants(userId?: number) {
                         care_diff: plant.care_difficulty,
                         planting_time: plant.planting_time,
                         growing_time: plant.growing_time,
-                        faved: favIds.includes(plant.id)
                     }))
                 )
             }
             setLoading(false)
         }
         getPlants()
-    }, [userId, favIds, idsLoading])
+    }, [])
 
-    return { plants, error, loading }
+    const plants: Plant[] = rawPlants.map(plant => ({
+        ...plant,
+        faved: favIds.includes(plant.id)
+    }))
+
+    return { plants, error, loading, toggleFav }
 }

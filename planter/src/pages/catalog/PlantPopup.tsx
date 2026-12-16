@@ -3,7 +3,7 @@ import type { Plant } from '@/hooks/types';
 import PlantIcons from './PlantIcons';
 import PlantFavButton from './PlantFavButton';
 
-export default function PlantPopup({ plant, onClose }) {
+export default function PlantPopup({plant, onClose, onToggleFav}) {
   const path = "/catalog-photos/";
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -45,7 +45,7 @@ export default function PlantPopup({ plant, onClose }) {
       >
       <div className="plant-photo-popup">
         <img src={path + plant.url}></img>
-        <PlantFavButton id={plant.id} faved={plant.faved}/>
+        <PlantFavButton plantid={plant.id} faved={plant.faved} onToggle={onToggleFav}/>
         <PlantIcons key={plant.id} plant={plant}></PlantIcons>
       </div>
       <hr/>

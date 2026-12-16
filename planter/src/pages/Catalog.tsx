@@ -10,10 +10,11 @@ import PlantSearch from "./catalog/PlantSearch";
 import { useProfile } from '@/hooks/useProfile';
 
 export default function Catalog() {
-  const [selectedPlant, setSelectedPlant] = useState(null);
   const { profile, loadingProfile } = useProfile();
-  const { plants, error, loading } = usePlants(profile?.id);
+  const { plants, error, loading, toggleFav } = usePlants(loadingProfile ? undefined : (profile?.id ?? null));
   const [keyword, setKeyword] = useState("");
+  const [selectedPlantId, setSelectedPlantId] = useState<number | null>(null);
+  const selectedPlant = plants.find(p => p.id === selectedPlantId) ?? null;
 
   if (loading || loadingProfile) {
     return <p>Ładowanie...</p>
@@ -36,7 +37,7 @@ export default function Catalog() {
       {filteredPlants.length > 0 ? (
         <div className="plant-container">
           {filteredPlants.map((plant) => (
-            <PlantWindow key={plant.id} id={profile?.id} plant={plant} onExpand={() => setSelectedPlant(plant)}/>
+            <PlantWindow key={plant.id} plant={plant} onExpand={() => setSelectedPlantId(plant.id)} onToggleFav={toggleFav}/>
           ))}
         </div>
         ):(
@@ -48,7 +49,7 @@ export default function Catalog() {
           </>
         )}
       {selectedPlant && (
-        <PlantPopup id={profile?.id} plant={selectedPlant} onClose={() => setSelectedPlant(null)}/>
+        <PlantPopup plant={selectedPlant} onClose={() => setSelectedPlantId(null)} onToggleFav={toggleFav}/>
       )}
     </div>
     </main>
