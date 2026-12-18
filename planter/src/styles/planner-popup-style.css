@@ -1,0 +1,242 @@
+h2 {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 30px;
+  padding: 20px 10px;
+  text-align: center;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--font-XL);
+  margin: 0 0 16px;
+}
+
+h4 {
+  font-size: var(--font-M);
+  font-style: italic;
+  font-weight: 500;
+}
+
+h5 {
+  font-size: var(--font-S);
+  font-weight: 500;
+}
+
+/* Główna przestrzeń planera */
+
+.planner {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 4vw, 40px);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-color: var(--color-bg-light);
+}
+
+/* Lista ogrodów */
+
+.gardens-container {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 300px), 1fr)
+  );
+  gap: 32px;
+
+  width: 100%;
+  max-width: 1100px;
+  align-items: start;
+}
+
+/* Pojedynczy ogród */
+
+.garden-section {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 22px;
+  border: 1px solid var(--color-main);
+  border-radius: 20px;
+
+  background: var(--color-bg-light);
+  box-shadow: 0 5px 18px var(--color-secondary-light);
+}
+
+/* Siatka ogrodu */
+
+.garden-grid {
+  display: grid;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  gap: 5px;
+  padding: 5px;
+  box-sizing: border-box;
+
+  border-radius: 14px;
+  background: var(--color-bg-light);
+}
+
+.garden-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(83, 111, 72, 0.25);
+  border-radius: 8px;
+  background: #f8f8ef;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.garden-tile:hover {
+  border-color: var(--color-main-dark);
+}
+
+/* Puste pole */
+
+.empty-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 0;
+
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+
+  color: var(--color-main-dark);
+  font-size: clamp(18px, 3vw, 28px);
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.empty-tile:hover {
+  background: rgba(130, 157, 111, 0.2);
+}
+
+.empty-tile:active {
+  transform: scale(0.94);
+}
+
+/* Roślina */
+
+.occupied-tile {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.plant {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+}
+
+.plant img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.plant:hover img {
+  transform: scale(1.05);
+}
+
+/* Usuwanie rośliny */
+
+.remove-plant {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+
+  color: #a34c43;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.plant:hover .remove-plant,
+.remove-plant:focus-visible {
+  opacity: 1;
+}
+
+.remove-plant:hover {
+  background: #f4dcd7;
+  transform: scale(1.1);
+}
+
+/* Dodawanie ogrodu */
+
+.createNewGarden {
+  margin-top: 30px;
+  padding: 14px 28px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-main);
+  color: #fff;
+
+  font-size: var(--font-L);
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(49, 66, 42, 0.12);
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.createNewGarden:hover {
+  background: var(--color-main-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(49, 66, 42, 0.18);
+}

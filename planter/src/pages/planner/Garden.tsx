@@ -1,67 +1,172 @@
-import { useEffect, useState } from 'react';
+
+import { useState } from 'react';
 
 import type { Garden as GardenType } from '@/hooks/useGardens';
 import type { Plant as PlantType } from '@/hooks/usePlantWindowData';
 
 import GardenGrid from './GardenGrid';
 
-type Props = {
-  gardens: GardenType[];
+type Position = {
+  row: number;
+  col: number;
 };
 
-export default function Garden({ gardens }: Props) {
-  const [gardenList, setGardenList] = useState(gardens);
-
-  // Synchronize with updated garden data received from the parent.
-  useEffect(() => {
-    setGardenList(gardens);
-  }, [gardens]);
-
-  const handlePlantSelect = (
-    gardenId: GardenType['id'],
-    rowIndex: number,
-    colIndex: number,
+type Props = {
+  gardens: GardenType[];
+  onRename: (id: number, name: string) => void;
+  onResize: (
+    id: number,
+    height: number,
+    width: number
+  ) => void;
+  onRemove: (id: number) => void;
+  onPlantSelect: (
+    id: number,
+    position: Position,
     plant: PlantType
-  ) => {
-    setGardenList((currentGardens) =>
-      currentGardens.map((garden) => {
-        if (garden.id !== gardenId) {
-          return garden;
-        }
+  ) => void;
+  onPlantRemove: (id: number, position: Position) => void;
+  onPlantMove: (
+    id: number,
+    source: Position,
+    destination: Position
+  ) => void;
+};
 
-        const updatedData = garden.data.map((row, currentRow) =>
-          currentRow === rowIndex
-            ? row.map((cell, currentCol) =>
-                currentCol === colIndex ? plant : cell
-              )
-            : row
-        );
+export default function Garden({
+  gardens,
+  onRename,
+  onResize,
+  onRemove,
+  onPlantSelect,
+  onPlantRemove,
+  onPlantMove,
+}: Props) {
+  const [dimensions, setDimensions] = useState<
+    Record<number, { height: string; width: string }>
+  >({});
 
-        return {
-          ...garden,
-          data: updatedData,
-        };
-      })
-    );
-  };
+  const getDimensions = (garden: GardenType) =>
+    dimensions[garden.id] ?? {
+      height: String(garden.height),
+      width: String(garden.width),
+    };
 
   return (
     <div className="gardens-container">
-      {gardenList.map((garden) => (
-        <section className="garden-section" key={garden.id}>
-          <GardenGrid
-            garden={garden}
-            onPlantSelect={(rowIndex, colIndex, plant) =>
-              handlePlantSelect(
-                garden.id,
-                rowIndex,
-                colIndex,
-                plant
-              )
-            }
-          />
-        </section>
-      ))}
+      {gardens.map((garden) => {
+        const size = getDimensions(garden);
+
+        return (
+          <section
+            className="garden-section"
+            key={garden.id}
+          >
+            <div className="garden-controls">
+              <label>
+                Nazwa ogródka
+                <input
+                  type="text"
+                  value={garden.name}
+                  onChange={(event) =>
+                    onRename(garden.id, event.target.value)
+                  }
+                />
+              </label>
+
+              <div className="garden-size-controls">
+                <label>
+                  Wiersze
+                  <input
+                    type="number"
+                    min="1"
+                    max="50"
+                    value={size.height}
+                    onChange={(event) =>
+                      setDimensions((previous) => ({
+                        ...previous,
+                        [garden.id]: {
+                          ...size,
+                          height: event.target.value,
+                        },
+                      }))
+                    }
+                  />
+                </label>
+
+                <label>
+                  Kolumny
+                  <input
+                    type="number"
+                    min="1"
+                    max="50"
+                    value={size.width}
+                    onChange={(event) =>
+                      setDimensions((previous) => ({
+                        ...previous,
+                        [garden.id]: {
+                          ...size,
+                          width: event.target.value,
+                        },
+                      }))
+                    }
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onResize(
+                      garden.id,
+                      Number(size.height),
+                      Number(size.width)
+                    )
+                  }
+                  disabled={
+                    !Number.isInteger(Number(size.height)) ||
+                    !Number.isInteger(Number(size.width)) ||
+                    Number(size.height) < 1 ||
+                    Number(size.width) < 1 ||
+                    Number(size.height) > 50 ||
+                    Number(size.width) > 50
+                  }
+                >
+                  Zmień rozmiar
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="delete-garden"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      `Czy na pewno usunąć ogródek "${garden.name}"?`
+                    )
+                  ) {
+                    onRemove(garden.id);
+                  }
+                }}
+              >
+                Usuń ogródek
+              </button>
+            </div>
+
+            <GardenGrid
+              garden={garden}
+              onPlantSelect={(position, plant) =>
+                onPlantSelect(garden.id, position, plant)
+              }
+              onPlantRemove={(position) =>
+                onPlantRemove(garden.id, position)
+              }
+              onPlantMove={(source, destination) =>
+                onPlantMove(garden.id, source, destination)
+              }
+            />
+          </section>
+        );
+      })}
     </div>
   );
 }

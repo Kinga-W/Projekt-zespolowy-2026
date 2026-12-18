@@ -31,7 +31,7 @@ export default function PlantPopup({ plant, onClose }) {
     }
   };
 
-  return (<dialog
+  return (
     <dialog
       ref={dialogRef}
       className="plant-popup"

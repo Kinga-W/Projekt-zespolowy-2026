@@ -21,3 +21,34 @@
     width: 100%;
   }
 }
+
+@media (max-width: 600px) {
+  .planner {
+    padding: 20px 12px;
+  }
+
+  .gardens-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .garden-section {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .garden-grid {
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .garden-tile {
+    border-radius: 5px;
+  }
+
+  .remove-plant {
+    width: 23px;
+    height: 23px;
+    opacity: 1;
+  }
+}

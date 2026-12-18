@@ -1,6 +1,7 @@
 import useGardens from '@/hooks/useGardens';
 import Garden from './planner/Garden';
-import "@/styles/planner-style.css";
+import "@/styles/planner-popup-style.css";
+import '@/styles/planner-style.css';
 
 export default function Planner() {
   const {
@@ -8,45 +9,63 @@ export default function Planner() {
     error,
     loading,
     addGarden,
+    removeGarden,
+    renameGarden,
+    resizeGarden,
+    updatePlant,
+    movePlant,
   } = useGardens();
 
-  function createNewGarden() {
-    const height = 5;
-    const width = 5;
-
-    const newGarden = {
-      id: Date.now(),
-      name: 'current',
-      height,
-      width,
-      data: Array.from(
-        { length: height },
-        () => Array(width).fill(null)
-      ),
-    };
-
-    addGarden(newGarden);
-  }
+  const createNewGarden = () => {
+    addGarden(5, 5);
+  };
 
   return (
     <main>
       <div className="planner">
-      <h2>Planner ogródka</h2>
+        <h2>Planner ogródka</h2>
+
         {loading ? (
           <p>Ładowanie ogródków...</p>
-        ) : error ? (
-          <p className="error">{error}</p>
-        ) : gardens.length > 0 ? (
-          <Garden gardens={gardens} />
         ) : (
-          <p className="no-gardens">
+          <>
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
+
             <button
+              type="button"
               className="createNewGarden"
               onClick={createNewGarden}
             >
-              Stwórz nowy ogródek
+              + Stwórz nowy ogródek
             </button>
-          </p>
+
+            {gardens.length > 0 ? (
+              <Garden
+                gardens={gardens}
+                onRename={renameGarden}
+                onResize={resizeGarden}
+                onRemove={removeGarden}
+                onPlantSelect={(id, position, plant) =>
+                  updatePlant(id, position, plant)
+                }
+                onPlantRemove={(id, position) =>
+                  updatePlant(id, position, null)
+                }
+                onPlantMove={(id, source, destination) =>
+                  movePlant(id, source, destination)
+                }
+              />
+            ) : (
+              <p className="no-gardens">
+                Nie masz jeszcze żadnego ogródka.
+                Stwórz pierwszy ogródek!
+              </p>
+            )}
+          </>
         )}
       </div>
     </main>
