@@ -5,10 +5,15 @@ type Props = {
 };
 
 export default function PlantInGarden({ plant }: Props) {
-    const path = "/catalog-photos/";
-    return (
-        <div className="plant">
-            <img src={path + plant.url} title={ plant.name } alt={ plant.name }></img>
-        </div>
-    );
+  const path = '/catalog-photos/';
+
+  return (
+    <div className="plant">
+      <img
+        src={path + plant.url}
+        title={plant.name}
+        alt={plant.name}
+      />
+    </div>
+  );
 }
