@@ -1,6 +1,6 @@
 const StorageKeys = {
   IS_LOGGED_IN: 'IS_LOGGED_IN',
-  ACTIVE_GARDENS: 'ACTIVE_GARDENS',
+  ACTIVE_GARDEN: 'ACTIVE_GARDEN',
 } as const;
 
 export type StorageKeysType =

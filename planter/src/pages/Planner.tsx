@@ -17,8 +17,12 @@ export default function Planner() {
   } = useGardens();
 
   const createNewGarden = () => {
-    addGarden(5, 5);
+    if (gardens.length === 0){
+      addGarden(5, 5);
+    }
   };
+
+
 
   return (
     <main>
@@ -35,13 +39,15 @@ export default function Planner() {
               </p>
             )}
 
-            <button
-              type="button"
-              className="createNewGarden"
-              onClick={createNewGarden}
-            >
-              + Stwórz nowy ogródek
-            </button>
+            {gardens.length === 0 && (
+              <button
+                type="button"
+                className="createNewGarden"
+                onClick={createNewGarden}
+              >
+                + Stwórz nowy ogródek
+              </button>
+            )}
 
             {gardens.length > 0 ? (
               <Garden
