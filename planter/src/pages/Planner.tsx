@@ -1,6 +1,8 @@
 import useGardens from '@/hooks/useGardens';
 import Garden from './planner/Garden';
 
+import '@/styles/planner-style.css';
+
 export default function Planner() {
   const {
     gardens,

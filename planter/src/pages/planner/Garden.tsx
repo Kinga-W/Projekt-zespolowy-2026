@@ -80,7 +80,7 @@ export default function Garden({
                   <input
                     type="number"
                     min="1"
-                    max="50"
+                    max="20"
                     value={size.height}
                     onChange={(event) =>
                       setDimensions((previous) => ({
@@ -163,6 +163,7 @@ export default function Garden({
               onPlantMove={(source, destination) =>
                 onPlantMove(garden.id, source, destination)
               }
+              style={{'--columns': garden.width,} as React.CSSProperties}
             />
           </section>
         );
