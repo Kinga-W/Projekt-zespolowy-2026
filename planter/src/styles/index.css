@@ -3,9 +3,10 @@
   --color-bg-light: #F9F6F0;
   --color-main: #dacaa9;
   --color-main-dark: #ccb992;
-  --color-secondary: #5b6a27;
-  --color-secondary-light: #869b3c;
-  --color-secondary-dark: #4c5a1b; 
+  --color-secondary: rgb(125, 149, 41);
+  --color-secondary-light: rgb(160, 187, 66);
+  --color-secondary-dark: rgb(104, 128, 22); 
+  --color-secondary-dark-dark: rgb(88, 106, 25); 
   --color-third: #ba892d;
   --color-red: #ba3d2d;
 
@@ -65,7 +66,7 @@ Link {
 }
 
 main {
-  background-color: var(--color-secondary-light);
+  background-color: var(--color-secondary);
   background-image: url('/bg-pattern.png');
   height: 100%;
   flex: 1;
@@ -85,9 +86,33 @@ button:hover {
 }
 
 footer {
-  background-color: var(--color-secondary);
+  background-color: var(--color-secondary-dark-dark);
   padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+/* Scroll */
+/* Cały scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Tło scrollbara */
+::-webkit-scrollbar-track {
+  background: var(--color-secondary-dark-dark);
+}
+
+/* Przesuwany element */
+::-webkit-scrollbar-thumb {
+  background: var(--color-main-dark);
+  border-radius: 10px;
+  border: 2px solid var(--color-secondary-dark);
+}
+
+/* Hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-main);
+  border-color: var(--color-secondary);
 }

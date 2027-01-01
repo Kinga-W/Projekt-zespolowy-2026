@@ -19,7 +19,7 @@ export default function PlantWindow({plant, onExpand, onToggleFav}) {
       </div>
       <PlantIcons key={plant.id} plant={plant}></PlantIcons>
       <div className="button">
-        <button className="btn-more" onClick={onExpand}>WIĘCEJ INFORMACJI</button>
+        <button className="btn-more" onClick={onExpand}>&gt; WIĘCEJ INFORMACJI &lt;</button>
       </div>
     </div>
   )
