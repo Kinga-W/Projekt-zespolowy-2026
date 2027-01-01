@@ -94,25 +94,26 @@ footer {
 }
 
 /* Scroll */
-/* Cały scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
-/* Tło scrollbara */
 ::-webkit-scrollbar-track {
   background: var(--color-secondary-dark-dark);
 }
 
-/* Przesuwany element */
 ::-webkit-scrollbar-thumb {
   background: var(--color-main-dark);
   border-radius: 10px;
   border: 2px solid var(--color-secondary-dark);
 }
 
-/* Hover */
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-main);
   border-color: var(--color-secondary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-main-dark) var(--color-secondary-dark-dark);
 }
