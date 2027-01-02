@@ -7,6 +7,7 @@ import "@/styles/catalog-search.css";
 import usePlants from '@/hooks/usePlantWindowData';
 import { useState } from 'react';
 import PlantSearch from "./catalog/PlantSearch";
+import Loading from "./Loading";
 import { useProfile } from '@/hooks/useProfile';
 
 export default function Catalog() {
@@ -16,11 +17,9 @@ export default function Catalog() {
   const [selectedPlantId, setSelectedPlantId] = useState<number | null>(null);
   const selectedPlant = plants.find(p => p.id === selectedPlantId) ?? null;
 
-  if (loading || loadingProfile) {
-    return <p>Ładowanie...</p>
+  if (loading){
+    return <Loading/>
   }
-  if (error) console.error(error);
-  
 
   const filteredPlants = plants.filter((plant) =>
     plant.name.toLowerCase().includes(keyword.toLowerCase()) ||

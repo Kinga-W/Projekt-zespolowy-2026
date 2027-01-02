@@ -5,6 +5,7 @@ import { useProfile } from '@/hooks/useProfile';
 import usePlants from '@/hooks/useFavPlantsOnly';
 import PlantWindow from "../catalog/PlantWindow";
 import PlantPopup from "../catalog/PlantPopup";
+import Loading from '../Loading';
 
 export default function Profile() {
   const path = "/catalog-photos/";
@@ -23,7 +24,7 @@ export default function Profile() {
   }
 
   if (loading || loadingFav) {
-    return <p>Ładowanie...</p>
+    return <Loading/>
   }
 
   if (!profile){

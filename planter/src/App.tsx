@@ -9,12 +9,13 @@ import Nav from './navbar/Nav';
 import logo from '/placeholder.png';
 import {supabase} from './utils/supabase';
 import { useAuth } from './hooks/useAuth'
+import Loading from './pages/Loading';
 
 export default function App() {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <p>Ładowanie...</p>
+    return <Loading/>
   }
 
   return (
