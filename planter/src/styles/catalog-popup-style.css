@@ -48,9 +48,9 @@
 }
 
 .plant-photo-popup>.btn-fav {
-  scale: 2;
-  bottom: 105px;
-  right: 20px;
+  scale: 2.5;
+  bottom: 115px;
+  right: 30px;
 }
 
 .plant-photo-popup>.info {
@@ -61,7 +61,7 @@ hr {
   width: 3px;
   height: 100%;
   border: none;
-  background-color: var(--color-main-dark);
+  background-color: var(--color-secondary-dark);
 }
 
 .plant-info-card {
