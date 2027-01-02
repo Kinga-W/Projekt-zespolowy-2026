@@ -7,15 +7,16 @@ import "@/styles/catalog-search.css";
 import usePlantSimple from '@/hooks/usePlantWindowData';
 import { useState } from 'react';
 import PlantSearch from "./catalog/PlantSearch";
+import Loading from "./Loading";
 
 export default function Catalog() {
   const [selectedPlant, setSelectedPlant] = useState(null);
   const { plants, error, loading } = usePlantSimple()
   const [keyword, setKeyword] = useState("");
 
-  if (loading) console.log('Ładowanie roślin...');
-  if (error) console.error(error);
-  
+  if (loading){
+    return <Loading/>
+  }
 
   const filteredPlants = plants.filter((plant) =>
     plant.name.toLowerCase().includes(keyword.toLowerCase()) ||

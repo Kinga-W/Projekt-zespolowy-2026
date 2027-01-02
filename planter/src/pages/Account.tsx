@@ -6,6 +6,7 @@ import Profile from './account/Profile';
 import "@/styles/account-form.css";
 import "@/styles/profile-style.css";
 import "@/styles/profile-responsive.css";
+import Loading from "./Loading";
 
 export default function Account() {
   const [searchParams] = useSearchParams();
@@ -14,7 +15,7 @@ export default function Account() {
   const { user, loading } = useAuth();
   
   if (loading) {
-    return <p>Ładowanie...</p>
+    return <Loading/>
   }
 
   return (
