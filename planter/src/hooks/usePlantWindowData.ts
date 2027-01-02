@@ -1,38 +1,14 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
+import { Plant } from './types'
+import { useFavPlantsIDs } from './useFavPlantsIDs'
 
-export type Plant = {
-    id: number
-    name: string
-    name_lac: string
-    type: string
-    light: number
-    light_alt: string
-    water: number
-    water_alt: string
-    soil: {
-        id: number
-        name: string
-    }
-    url: string
-    water_freq: number
-    drainage: number
-    temp_min: number
-    temp_max: number
-    ph_min: number
-    ph_max: number
-    desc: string
-    fert: string
-    care_desc: string
-    care_diff: number
-    planting_time: string
-    growing_time: string    
-}
-
-export default function usePlants() {
-    const [plants, setPlants] = useState<Plant[]>([])
+export default function usePlants(userId?: number) {
+    const [rawPlants, setRawPlants] = useState<Omit<Plant, 'faved'>[]>([])
     const [error, setError] = useState<string | null>(null)
     const [loading, setLoading] = useState(true)
+
+    const { favIds, toggleFav } = useFavPlantsIDs(userId)
 
     useEffect(() => {
         async function getPlants() {
@@ -45,7 +21,7 @@ export default function usePlants() {
             if (error) {
                 setError(error.message)
             } else if (data) {
-                setPlants(
+                setRawPlants(
                     data.map((plant: any) => ({
                         id: plant.id,
                         name: plant.name,
@@ -71,7 +47,7 @@ export default function usePlants() {
                         care_desc: plant.care_description,
                         care_diff: plant.care_difficulty,
                         planting_time: plant.planting_time,
-                        growing_time: plant.growing_time
+                        growing_time: plant.growing_time,
                     }))
                 )
             }
@@ -80,5 +56,10 @@ export default function usePlants() {
         getPlants()
     }, [])
 
-    return { plants, error, loading }
+    const plants: Plant[] = rawPlants.map(plant => ({
+        ...plant,
+        faved: favIds.includes(plant.id)
+    }))
+
+    return { plants, error, loading, toggleFav }
 }

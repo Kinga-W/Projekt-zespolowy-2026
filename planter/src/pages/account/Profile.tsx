@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useSearchParams, useNavigate } from "react-router-dom";
 import {supabase} from '@/utils/supabase';
 import { useProfile } from '@/hooks/useProfile';
-import usePlants from '@/hooks/useFavPlantsByUser';
+import usePlants from '@/hooks/useFavPlantsOnly';
 import PlantWindow from "../catalog/PlantWindow";
 import PlantPopup from "../catalog/PlantPopup";
 import Loading from '../Loading';
@@ -12,7 +12,7 @@ export default function Profile() {
   const navigate = useNavigate()
   const [selectedPlant, setSelectedPlant] = useState(null);
   const { profile, loading } = useProfile();
-  const { favPlants, loading: loadingFav } = usePlants(profile?.id);
+  const { favPlants, loading: loadingFav , toggleFav} = usePlants(profile?.id);
 
   async function handleLogout() {
     const { error } = await supabase.auth.signOut();
@@ -54,7 +54,7 @@ export default function Profile() {
               {favPlants.length > 0 ? (
                 <div className="fav-plant-container">
                   {favPlants.map((plant) => (
-                    <PlantWindow key={plant.id} plant={plant} onExpand={() => setSelectedPlant(plant)}/>
+                    <PlantWindow key={plant.id} plant={plant} onExpand={() => setSelectedPlant(plant)} onToggleFav={toggleFav}/>
                   ))}
                 </div>
               ):(
